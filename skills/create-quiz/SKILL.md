@@ -13,7 +13,7 @@ Use the connected QuestionPunk tools. Host prefixes vary; resolve each tool by i
 
 If `survey_create` or `question_create_bulk` is missing after that search, QuestionPunk isn't connected in this chat. The usual cause is that it is installed but not signed in. Do not search a connector directory or use another vendor's tools. In your reply:
 
-- Say how to connect. If a QuestionPunk `authenticate` tool is listed, call it and give the sign-in link it returns. Otherwise: in Hermes, merge the plugin's `config-merge.json` into the profile's `config.yaml`, run `hermes mcp login questionpunk`, and start a new session; on another host, use its connector settings.
+- Say how to connect. If a QuestionPunk `authenticate` tool is listed, call it and give the sign-in link it returns. Otherwise: in Hermes, run `hermes mcp login questionpunk` and start a new session (before Hermes 1.0.0, first add the server in the plugin's `config-merge.json` to the profile's `config.yaml`); on another host, use its connector settings.
 - For a friend quiz, give the public template page, which works with no account: `https://www.questionpunk.com/template/how-well-do-you-know-me-quiz` (or `https://www.questionpunk.com/template/best-friend-quiz`). The person opens it, uses the template and picks their own answers.
 - For any other quiz, write it in the chat with the correct answer marked, and make a link with `survey_draft_link` when that tool is available (single-choice questions; 3 to 20 questions). Give the link exactly as returned and say plainly that the link carries the questions but not the answer key: they mark each correct answer in the editor's "Answer key" before publishing. Without that tool, give the quiz in the chat and the connection steps.
 
