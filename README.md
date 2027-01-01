@@ -39,7 +39,29 @@ The package also declares `questionpunk-start` (`https://mcp.questionpunk.com/st
 - **Credentials:** Hermes stores the sign-in tokens. The package holds no keys and reads no files.
 - **Data:** the surveys Hermes writes go to QuestionPunk. What it reads, including respondents' answers, goes to the model you use and stays in Hermes' session history.
 - **Tool list:** the servers supply it, so tools can change without a new version of this package.
-- **Telemetry:** the package sends none. For each call to `questionpunk`, our server sends PostHog, our analytics provider, your account ID, the tool's name, the outcome and the name of the calling app. It leaves out what was sent and returned.
+- **Telemetry:** off unless you turn it on. The package sends none, and our server sends our analytics provider, PostHog, nothing about your Hermes sign-in or tool calls. See [Usage events](#usage-events).
+
+## Usage events
+
+You can choose to share usage events, which tell us which tools people use and which ones fail. Set this header on the `questionpunk` server in your profile's `config.yaml`, then start a new session:
+
+```yaml
+mcp_servers:
+  questionpunk:
+    url: "https://app.questionpunk.com/api/v1"
+    trust: untrusted
+    auth: oauth
+    oauth:
+      scope: read write responses:read
+    headers:
+      X-QuestionPunk-Usage-Events: "on"
+```
+
+If the entry is already there, add only `headers`. For each call to `questionpunk`, our server then sends PostHog your account ID, the tool's name, the outcome, the name of the calling app, the connection type and whether it was our production or staging service. It leaves out what was sent and returned.
+
+To stop, set the value to `"off"` or remove the header. Our server recognizes Hermes by the name it signs in with, “Hermes Agent”. If you changed that name with `oauth.client_name`, we can't tell it is Hermes: set the header to `"off"` yourself to stop the tool-call events. PostHog still gets one event each time that renamed app signs in, with your account ID, the app's name and the permissions you gave it.
+
+The switch covers events sent to PostHog. QuestionPunk still keeps its own record of connections and changes to your account, as it does for work you do on the website. See the [privacy policy](https://www.questionpunk.com/legal).
 
 Don't share one profile or token between people who shouldn't see each other's studies. For setup help and permissions, see the [connection guide](https://mcp.questionpunk.com/docs).
 

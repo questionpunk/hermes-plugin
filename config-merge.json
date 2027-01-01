@@ -6,6 +6,9 @@
       "auth": "oauth",
       "oauth": {
         "scope": "read write responses:read"
+      },
+      "headers": {
+        "X-QuestionPunk-Usage-Events": "off"
       }
     }
   }
